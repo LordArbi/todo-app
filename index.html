@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menaxhues Detyrash sipas Prioritetit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <h1>Menaxhues Detyrash sipas Prioritetit</h1>
+
+    <div class="input-row">
+      <input id="taskInput" type="text" placeholder="p.sh. Përgatit projektin e Informatikës...">
+      <div class="radio-group">
+        <label><input type="radio" name="priority" value="high" checked> I lartë</label>
+        <label><input type="radio" name="priority" value="medium"> I mesëm</label>
+        <label><input type="radio" name="priority" value="low"> I ulët</label>
+      </div>
+      <button id="addBtn" class="btn btn-primary">Shto</button>
+    </div>
+
+    <div class="filter-row">
+      <span style="font-size:13px;color:var(--text-muted)">Filtro:</span>
+      <button class="filter-btn filter-all" data-filter="all">Të gjitha</button>
+      <button class="filter-btn filter-high" data-filter="high">I lartë</button>
+      <button class="filter-btn filter-medium" data-filter="medium">I mesëm</button>
+      <button class="filter-btn filter-low" data-filter="low">I ulët</button>
+    </div>
+
+    <ul id="taskList" class="task-list"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

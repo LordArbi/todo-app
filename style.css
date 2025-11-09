@@ -1,0 +1,193 @@
+:root {
+  --pri-high: #ff4d4f;
+  --pri-medium: #ffa332;
+  --pri-low: #22d965;
+  --text-muted: #666;
+  --bg: #f3f4f6;
+  --card-bg: #ffffff;
+  --blue: #2563eb;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: var(--bg);
+  margin: 0;
+  padding: 32px;
+  display: flex;
+  justify-content: center;
+  color: #222;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* --- Watermark --- */
+body::before {
+  content: "Arbi Gjonaj";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-25deg);
+  font-size: 90px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.05);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  width: 740px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+.app:hover {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-3px);
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 22px;
+  text-align: center;
+  color: #111827;
+}
+
+.input-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: border-color 0.2s;
+}
+input[type="text"]:focus {
+  border-color: var(--blue);
+  outline: none;
+}
+
+.radio-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #1e40af;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.filter-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.15s;
+}
+.filter-btn:hover {
+  transform: scale(1.05);
+}
+
+.filter-all { background: var(--blue); color: #fff; }
+.filter-high { background: var(--pri-high); color: #fff; }
+.filter-medium { background: var(--pri-medium); color: #fff; }
+.filter-low { background: var(--pri-low); color: #fff; }
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 16px;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  transition: background 0.2s;
+}
+.task-item:hover {
+  background: #fafafa;
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.priority-pill {
+  padding: 6px 12px;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+  margin-right: 12px;
+}
+.priority-high { background: var(--pri-high); }
+.priority-medium { background: var(--pri-medium); }
+.priority-low { background: var(--pri-low); }
+
+.remove-btn {
+  padding: 6px 10px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.remove-btn:hover {
+  background: #f3f4f6;
+}
+
+.completed .task-title {
+  text-decoration: line-through;
+  color: #999;
+}
+
+@media (max-width: 740px) {
+  .app { width: 95%; padding: 20px; }
+}
